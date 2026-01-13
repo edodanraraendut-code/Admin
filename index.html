@@ -1,0 +1,30 @@
+<html>
+<head>
+    <title>Login Portal</title>
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if ((username === 'admin' && password === 'admin') || /\d{10}/.test(username)) {
+                if(username === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'absen.html';
+                }
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Login</h1>
+    <form onsubmit="event.preventDefault(); login();">
+        <input type="text" id="username" placeholder="Username/NISN" required />
+        <br>
+        <input type="password" id="password" placeholder="Password" required />
+        <br>
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
